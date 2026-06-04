@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kopi Jogja - Ngopi Asik di Kota Gudeg</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <style>
+    * { scroll-behavior: smooth; }
+    body { font-family: 'Poppins', sans-serif; }
+    h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+    /* Navbar scroll */
+    .navbar-scroll {
+      background: rgba(26, 15, 5, 0.95);
+      backdrop-filter: blur(10px);
+    }
+
+    /* Hero gradient overlay */
+    .hero-overlay {
+      background: linear-gradient(135deg, rgba(26,15,5,0.85) 0%, rgba(101,58,22,0.5) 100%);
+    }
+
+    /* Fade in animation */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-in { animation: fadeInUp 0.8s ease forwards; }
+    .delay-1 { animation-delay: 0.2s; opacity: 0; }
+    .delay-2 { animation-delay: 0.4s; opacity: 0; }
+    .delay-3 { animation-delay: 0.6s; opacity: 0; }
+
+    /* Card hover */
+    .card-hover {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #f5f0eb; }
+    ::-webkit-scrollbar-thumb { background: #8B5E3C; border-radius: 3px; }
+
+    /* Noise texture overlay */
+    .texture::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+      pointer-events: none;
+    }
+
+    /* Active nav */
+    .nav-link:hover { color: #D4A853; }
+
+    /* Badge pulse */
+    @keyframes pulse-soft {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+    .pulse { animation: pulse-soft 2s infinite; }
+
+    /* Mobile menu */
+    #mobile-menu { transition: all 0.3s ease; }
+  </style>
+</head>
+<body class="bg-[#FAF6F1] text-[#2C1A0E]">
+
+  <!-- ========= NAVBAR ========= -->
+  <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300 py-4">
+    <div class="max-w-6xl mx-auto px-4 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-2">
+        <span class="text-2xl">☕</span>
+        <span class="font-bold text-white text-xl" style="font-family:'Playfair Display',serif">Kopi<span class="text-[#D4A853]">Jogja</span></span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <ul class="hidden md:flex items-center gap-8 text-white text-sm font-medium">
+        <li><a href="#tentang" class="nav-link transition-colors">Tentang</a></li>
+        <li><a href="#menu" class="nav-link transition-colors">Menu</a></li>
+        <li><a href="#lokasi" class="nav-link transition-colors">Lokasi</a></li>
+        <li><a href="#testimoni" class="nav-link transition-colors">Review</a></li>
+        <li><a href="#kontak" class="nav-link transition-colors">Kontak</a></li>
+      </ul>
+
+      <!-- CTA -->
+      <a href="#kontak" class="hidden md:inline-block bg-[#D4A853] hover:bg-[#C49640] text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-colors">
+        Kunjungi Kami
+      </a>
+
+      <!-- Hamburger -->
+      <button id="hamburger" class="md:hidden text-white text-2xl">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-[#1A0F05] text-white px-6 py-4 space-y-3 text-sm font-medium">
+      <a href="#tentang" class="block py-1 hover:text-[#D4A853]">Tentang</a>
+      <a href="#menu" class="block py-1 hover:text-[#D4A853]">Menu</a>
+      <a href="#lokasi" class="block py-1 hover:text-[#D4A853]">Lokasi</a>
+      <a href="#testimoni" class="block py-1 hover:text-[#D4A853]">Review</a>
+      <a href="#kontak" class="block py-1 hover:text-[#D4A853]">Kontak</a>
+      <a href="#kontak" class="inline-block mt-2 bg-[#D4A853] text-white px-5 py-2 rounded-full">Kunjungi Kami</a>
+    </div>
+  </nav>
+
+  <!-- ========= HERO ========= -->
+  <section class="relative min-h-screen flex items-center overflow-hidden">
+    <!-- BG Image via unsplash (coffee shop aesthetic) -->
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=1600&q=80"
+           alt="Coffee shop" class="w-full h-full object-cover"/>
+      <div class="hero-overlay absolute inset-0"></div>
+    </div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-6 py-32">
+      <div class="max-w-2xl">
+        <span class="inline-block text-[#D4A853] text-sm font-medium tracking-widest uppercase mb-4 fade-in">
+          ☕ Ngopi Asik di Jogja
+        </span>
+        <h1 class="text-5xl md:text-6xl lg:text-7xl font-black text-white leading-tight mb-6 fade-in delay-1">
+          Satu Cangkir,<br/>
+          <span class="text-[#D4A853]">Sejuta Cerita.</span>
+        </h1>
+        <p class="text-gray-300 text-lg mb-8 leading-relaxed fade-in delay-2">
+          Dari sudut Malioboro sampai ketenangan Kaliurang, kami hadir buat kamu yang butuh teman ngopi — entah sendirian, bareng temen, atau sambil ngerjain tugas skripsi. ✌️
+        </p>
+        <div class="flex flex-wrap gap-4 fade-in delay-3">
+          <a href="#menu" class="bg-[#D4A853] hover:bg-[#C49640] text-white font-semibold px-8 py-3.5 rounded-full transition-all duration-300 hover:shadow-lg hover:shadow-amber-900/30">
+            Lihat Menu →
+          </a>
+          <a href="#lokasi" class="border border-white/40 hover:border-[#D4A853] text-white hover:text-[#D4A853] font-semibold px-8 py-3.5 rounded-full transition-all duration-300">
+            Cari Lokasi
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/50 text-xs flex flex-col items-center gap-2 pulse">
+      <span>scroll</span>
+      <i class="fas fa-chevron-down"></i>
+    </div>
+  </section>
+
+  <!-- ========= STATS STRIP ========= -->
+  <div class="bg-[#1A0F05] py-8">
+    <div class="max-w-5xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+      <div>
+        <p class="text-3xl font-black text-[#D4A853]">12+</p>
+        <p class="text-gray-400 text-sm mt-1">Lokasi di Jogja</p>
+      </div>
+      <div>
+        <p class="text-3xl font-black text-[#D4A853]">50+</p>
+        <p class="text-gray-400 text-sm mt-1">Varian Kopi</p>
+      </div>
+      <div>
+        <p class="text-3xl font-black text-[#D4A853]">8rb+</p>
+        <p class="text-gray-400 text-sm mt-1">Pelanggan Setia</p>
+      </div>
+      <div>
+        <p class="text-3xl font-black text-[#D4A853]">4.8⭐</p>
+        <p class="text-gray-400 text-sm mt-1">Rating Google</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========= TENTANG ========= -->
+  <section id="tentang" class="py-20 px-6">
+    <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+      <!-- Image -->
+      <div class="relative">
+        <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&q=80"
+             alt="About us" class="rounded-2xl w-full h-80 md:h-96 object-cover shadow-xl"/>
+        <!-- Floating badge -->
+        <div class="absolute -bottom-5 -right-5 bg-[#D4A853] text-white rounded-2xl p-5 shadow-lg hidden md:block">
+          <p class="text-3xl font-black">2019</p>
+          <p class="text-xs font-medium">Berdiri Sejak</p>
+        </div>
+      </div>
+
+      <!-- Text -->
+      <div>
+        <span class="text-[#D4A853] text-sm font-semibold tracking-widest uppercase">Tentang Kami</span>
+        <h2 class="text-4xl font-black text-[#2C1A0E] mt-2 mb-5 leading-tight">
+          Kopi Lokal,<br/>Rasa Internasional
+        </h2>
+        <p class="text-gray-600 leading-relaxed mb-4">
+          Kopi Jogja lahir dari kecintaan anak-anak muda Jogja yang pengen punya tempat ngopi yang asik, terjangkau, tapi nggak murahan. Biji kopi kami dipilih langsung dari petani lokal Merapi dan Menoreh.
+        </p>
+        <p class="text-gray-600 leading-relaxed mb-6">
+          Setiap cangkir kami buat dengan hati — karena kami tau, kopi yang enak bisa bikin hari yang berat jadi lebih ringan. 🤎
+        </p>
+        <a href="#menu" class="inline-block bg-[#2C1A0E] hover:bg-[#1A0F05] text-white font-semibold px-7 py-3 rounded-full transition-colors">
+          Cek Menu Kami →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= MENU HIGHLIGHT ========= -->
+  <section id="menu" class="py-20 px-6 bg-[#F0E8DD]">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="text-[#D4A853] text-sm font-semibold tracking-widest uppercase">Menu Favorit</span>
+        <h2 class="text-4xl font-black text-[#2C1A0E] mt-2">Yang Bikin Balik Lagi</h2>
+        <p class="text-gray-500 mt-3 max-w-xl mx-auto text-sm">Dari kopi susu kekinian sampai manual brew yang serius, semuanya ada.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Card 1 -->
+        <div class="bg-white rounded-2xl overflow-hidden card-hover shadow-sm">
+          <div class="relative">
+            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=80"
+                 alt="Kopi Susu" class="w-full h-52 object-cover"/>
+            <span class="absolute top-3 left-3 bg-[#D4A853] text-white text-xs font-bold px-3 py-1 rounded-full">Best Seller</span>
+          </div>
+          <div class="p-5">
+            <h3 class="text-xl font-bold text-[#2C1A0E]">Kopi Susu Gula Aren</h3>
+            <p class="text-gray-500 text-sm mt-1 mb-3">Kopi robusta lokal dengan gula aren asli Kulon Progo</p>
+            <div class="flex items-center justify-between">
+              <span class="text-[#D4A853] font-bold text-lg">Rp 18.000</span>
+              <button class="bg-[#2C1A0E] text-white text-xs px-4 py-2 rounded-full hover:bg-[#D4A853] transition-colors">Pesan</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-white rounded-2xl overflow-hidden card-hover shadow-sm">
+          <div class="relative">
+            <img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=80"
+                 alt="Es Kopi" class="w-full h-52 object-cover"/>
+            <span class="absolute top-3 left-3 bg-green-600 text-white text-xs font-bold px-3 py-1 rounded-full">New</span>
+          </div>
+          <div class="p-5">
+            <h3 class="text-xl font-bold text-[#2C1A0E]">Es Kopi Merapi</h3>
+            <p class="text-gray-500 text-sm mt-1 mb-3">Dingin-dingin seger, biji kopi dari lereng Merapi</p>
+            <div class="flex items-center justify-between">
+              <span class="text-[#D4A853] font-bold text-lg">Rp 22.000</span>
+              <button class="bg-[#2C1A0E] text-white text-xs px-4 py-2 rounded-full hover:bg-[#D4A853] transition-colors">Pesan</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-white rounded-2xl overflow-hidden card-hover shadow-sm">
+          <div class="relative">
+            <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?w=600&q=80"
+                 alt="Matcha" class="w-full h-52 object-cover"/>
+          </div>
+          <div class="p-5">
+            <h3 class="text-xl font-bold text-[#2C1A0E]">Matcha Latte</h3>
+            <p class="text-gray-500 text-sm mt-1 mb-3">Buat yang nggak kuat kafein, matcha premium pilihan</p>
+            <div class="flex items-center justify-between">
+              <span class="text-[#D4A853] font-bold text-lg">Rp 25.000</span>
+              <button class="bg-[#2C1A0E] text-white text-xs px-4 py-2 rounded-full hover:bg-[#D4A853] transition-colors">Pesan</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="bg-white rounded-2xl overflow-hidden card-hover shadow-sm">
+          <div class="relative">
+            <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=600&q=80"
+                 alt="Cappuccino" class="w-full h-52 object-cover"/>
+          </div>
+          <div class="p-5">
+            <h3 class="text-xl font-bold text-[#2C1A0E]">Cappuccino Klasik</h3>
+            <p class="text-gray-500 text-sm mt-1 mb-3">Yang timeless, yang nggak pernah salah</p>
+            <div class="flex items-center justify-between">
+              <span class="text-[#D4A853] font-bold text-lg">Rp 20.000</span>
+              <button class="bg-[#2C1A0E] text-white text-xs px-4 py-2 rounded-full hover:bg-[#D4A853] transition-colors">Pesan</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="bg-white rounded-2xl overflow-hidden card-hover shadow-sm">
+          <div class="relative">
+            <img src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?w=600&q=80"
+                 alt="V60" class="w-full h-52 object-cover"/>
+            <span class="absolute top-3 left-3 bg-[#8B5E3C] text-white text-xs font-bold px-3 py-1 rounded-full">Specialty</span>
+          </div>
+          <div class="p-5">
+            <h3 class="text-xl font-bold text-[#2C1A0E]">V60 Pour Over</h3>
+            <p class="text-gray-500 text-sm mt-1 mb-3">Manual brew buat yang serius soal kopi</p>
+            <div class="flex items-center justify-between">
+              <span class="text-[#D4A853] font-bold text-lg">Rp 30.000</span>
+              <button class="bg-[#2C1A0E] text-white text-xs px-4 py-2 rounded-full hover:bg-[#D4A853] transition-colors">Pesan</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="bg-white rounded-2xl overflow-hidden card-hover shadow-sm">
+          <div class="relative">
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=80"
+                 alt="Affogato" class="w-full h-52 object-cover"/>
+          </div>
+          <div class="p-5">
+            <h3 class="text-xl font-bold text-[#2C1A0E]">Affogato</h3>
+            <p class="text-gray-500 text-sm mt-1 mb-3">Es krim vanilla + espresso shot = masterpiece</p>
+            <div class="flex items-center justify-between">
+              <span class="text-[#D4A853] font-bold text-lg">Rp 28.000</span>
+              <button class="bg-[#2C1A0E] text-white text-xs px-4 py-2 rounded-full hover:bg-[#D4A853] transition-colors">Pesan</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= LOKASI ========= -->
+  <section id="lokasi" class="py-20 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="text-[#D4A853] text-sm font-semibold tracking-widest uppercase">Lokasi Kami</span>
+        <h2 class="text-4xl font-black text-[#2C1A0E] mt-2">Kami Ada di Mana-mana 📍</h2>
+        <p class="text-gray-500 mt-3 text-sm">Dari ujung kota sampai pinggir sawah, ada Kopi Jogja buat temani harimu.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Lokasi Cards -->
+        <div class="bg-white border border-amber-100 rounded-2xl p-6 card-hover shadow-sm">
+          <div class="flex items-start gap-4">
+            <div class="bg-[#D4A853]/10 text-[#D4A853] w-12 h-12 rounded-xl flex items-center justify-center text-xl flex-shrink-0">🏛️</div>
+            <div>
+              <h3 class="font-bold text-[#2C1A0E] text-lg">Malioboro</h3>
+              <p class="text-gray-500 text-sm mt-1">Jl. Malioboro No. 45, tengah kota. Cocok buat yang baru jalan-jalan dari Kraton.</p>
+              <span class="inline-block mt-3 text-xs text-[#D4A853] font-semibold">Buka 08.00 – 23.00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white border border-amber-100 rounded-2xl p-6 card-hover shadow-sm">
+          <div class="flex items-start gap-4">
+            <div class="bg-[#D4A853]/10 text-[#D4A853] w-12 h-12 rounded-xl flex items-center justify-center text-xl flex-shrink-0">🎓</div>
+            <div>
+              <h3 class="font-bold text-[#2C1A0E] text-lg">Sagan – Dekat UGM</h3>
+              <p class="text-gray-500 text-sm mt-1">Jl. Sagan No. 12, favorit mahasiswa. WiFi kenceng, colokan banyak, harga bersahabat.</p>
+              <span class="inline-block mt-3 text-xs text-[#D4A853] font-semibold">Buka 07.00 – 24.00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white border border-amber-100 rounded-2xl p-6 card-hover shadow-sm">
+          <div class="flex items-start gap-4">
+            <div class="bg-[#D4A853]/10 text-[#D4A853] w-12 h-12 rounded-xl flex items-center justify-center text-xl flex-shrink-0">🌄</div>
+            <div>
+              <h3 class="font-bold text-[#2C1A0E] text-lg">Kaliurang</h3>
+              <p class="text-gray-500 text-sm mt-1">Jl. Kaliurang KM 18, view Merapi langsung. Nggak ada yang ngalahin ngopi sambil lihat gunung.</p>
+              <span class="inline-block mt-3 text-xs text-[#D4A853] font-semibold">Buka 08.00 – 22.00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white border border-amber-100 rounded-2xl p-6 card-hover shadow-sm">
+          <div class="flex items-start gap-4">
+            <div class="bg-[#D4A853]/10 text-[#D4A853] w-12 h-12 rounded-xl flex items-center justify-center text-xl flex-shrink-0">🛍️</div>
+            <div>
+              <h3 class="font-bold text-[#2C1A0E] text-lg">Kotagede</h3>
+              <p class="text-gray-500 text-sm mt-1">Jl. Kemasan No. 7, Kotagede. Nuansa perak dan heritage Jogja yang kental banget.</p>
+              <span class="inline-block mt-3 text-xs text-[#D4A853] font-semibold">Buka 09.00 – 21.00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white border border-amber-100 rounded-2xl p-6 card-hover shadow-sm">
+          <div class="flex items-start gap-4">
+            <div class="bg-[#D4A853]/10 text-[#D4A853] w-12 h-12 rounded-xl flex items-center justify-center text-xl flex-shrink-0">🌾</div>
+            <div>
+              <h3 class="font-bold text-[#2C1A0E] text-lg">Bantul – Sawah View</h3>
+              <p class="text-gray-500 text-sm mt-1">Jl. Imogiri Timur KM 7, Bantul. Sawah hijau di depan, kopi panas di tangan.</p>
+              <span class="inline-block mt-3 text-xs text-[#D4A853] font-semibold">Buka 08.00 – 21.00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white border border-amber-100 rounded-2xl p-6 card-hover shadow-sm">
+          <div class="flex items-start gap-4">
+            <div class="bg-[#D4A853]/10 text-[#D4A853] w-12 h-12 rounded-xl flex items-center justify-center text-xl flex-shrink-0">🏖️</div>
+            <div>
+              <h3 class="font-bold text-[#2C1A0E] text-lg">Parangtritis</h3>
+              <p class="text-gray-500 text-sm mt-1">Area wisata Parangtritis. Habis main pasir, langsung ngopi yang hangat. Perfect combo.</p>
+              <span class="inline-block mt-3 text-xs text-[#D4A853] font-semibold">Buka 09.00 – 22.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= CTA BANNER ========= -->
+  <section class="relative py-20 overflow-hidden">
+    <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1600&q=80"
+         alt="Coffee Banner" class="absolute inset-0 w-full h-full object-cover"/>
+    <div class="absolute inset-0 bg-[#1A0F05]/80"></div>
+    <div class="relative z-10 max-w-4xl mx-auto text-center px-6">
+      <h2 class="text-4xl md:text-5xl font-black text-white mb-4">
+        Mau Ngopi? <span class="text-[#D4A853]">Langsung Cusss! 🚀</span>
+      </h2>
+      <p class="text-gray-300 mb-8 text-lg">Order online atau langsung dateng, kami siap nemenin harimu.</p>
+      <div class="flex flex-wrap gap-4 justify-center">
+        <a href="#kontak" class="bg-[#D4A853] hover:bg-[#C49640] text-white font-bold px-8 py-4 rounded-full transition-all text-lg">
+          Order Sekarang ☕
+        </a>
+        <a href="#lokasi" class="border-2 border-white text-white hover:border-[#D4A853] hover:text-[#D4A853] font-bold px-8 py-4 rounded-full transition-all text-lg">
+          Lihat Lokasi
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= TESTIMONI ========= -->
+  <section id="testimoni" class="py-20 px-6 bg-[#F0E8DD]">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="text-[#D4A853] text-sm font-semibold tracking-widest uppercase">Review Pelanggan</span>
+        <h2 class="text-4xl font-black text-[#2C1A0E] mt-2">Kata Mereka tentang Kami 💬</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Testimoni 1 -->
+        <div class="bg-white rounded-2xl p-6 card-hover shadow-sm">
+          <div class="flex items-center gap-1 mb-3 text-[#D4A853]">
+            ★★★★★
+          </div>
+          <p class="text-gray-600 text-sm leading-relaxed italic mb-4">
+            "Udah jadi tempat ngerjain skripsi favorit gue. WiFi-nya kenceng, kopinya enak, dan yang paling penting — ga ada yang ngusir walau duduk 5 jam 😂"
+          </p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-[#D4A853] flex items-center justify-center text-white font-bold text-sm">RA</div>
+            <div>
+              <p class="font-semibold text-[#2C1A0E] text-sm">Rizky Aditya</p>
+              <p class="text-gray-400 text-xs">Mahasiswa UGM</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimoni 2 -->
+        <div class="bg-white rounded-2xl p-6 card-hover shadow-sm">
+          <div class="flex items-center gap-1 mb-3 text-[#D4A853]">
+            ★★★★★
+          </div>
+          <p class="text-gray-600 text-sm leading-relaxed italic mb-4">
+            "Kopi susu gula aren-nya juara banget! Tiap ke Jogja pasti mampir. Tempatnya juga Instagramable, cocok buat foto-foto dulu sebelum minum."
+          </p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-[#8B5E3C] flex items-center justify-center text-white font-bold text-sm">DS</div>
+            <div>
+              <p class="font-semibold text-[#2C1A0E] text-sm">Dewi Sartika</p>
+              <p class="text-gray-400 text-xs">Travel Blogger</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Testimoni 3 -->
+        <div class="bg-white rounded-2xl p-6 card-hover shadow-sm">
+          <div class="flex items-center gap-1 mb-3 text-[#D4A853]">
+            ★★★★☆
+          </div>
+          <p class="text-gray-600 text-sm leading-relaxed italic mb-4">
+            "Cabang Kaliurang itu hidden gem banget. View Merapi sambil minum V60 — rasanya kayak hidup udah bener. Highly recommended buat healing weekend!"
+          </p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-[#2C1A0E] flex items-center justify-center text-white font-bold text-sm">AP</div>
+            <div>
+              <p class="font-semibold text-[#2C1A0E] text-sm">Anton Prasetyo</p>
+              <p class="text-gray-400 text-xs">Fotografer Freelance</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= KONTAK ========= -->
+  <section id="kontak" class="py-20 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-12">
+        <span class="text-[#D4A853] text-sm font-semibold tracking-widest uppercase">Hubungi Kami</span>
+        <h2 class="text-4xl font-black text-[#2C1A0E] mt-2">Yuk, Ngopi Bareng! ☕</h2>
+        <p class="text-gray-500 mt-3 text-sm">Ada pertanyaan atau mau reservasi? Hubungi kami dulu.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-10">
+        <!-- Form -->
+        <div class="bg-white rounded-2xl p-8 shadow-sm">
+          <h3 class="font-bold text-xl text-[#2C1A0E] mb-6">Kirim Pesan</h3>
+          <div class="space-y-4">
+            <div>
+              <label class="text-sm font-medium text-gray-600 block mb-1">Nama Kamu</label>
+              <input type="text" placeholder="Misal: Budi Santoso" class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#D4A853] transition-colors"/>
+            </div>
+            <div>
+              <label class="text-sm font-medium text-gray-600 block mb-1">Email / WhatsApp</label>
+              <input type="text" placeholder="email@contoh.com atau 08xx" class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#D4A853] transition-colors"/>
+            </div>
+            <div>
+              <label class="text-sm font-medium text-gray-600 block mb-1">Pilih Lokasi</label>
+              <select class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#D4A853] transition-colors text-gray-600">
+                <option>Malioboro</option>
+                <option>Sagan – Dekat UGM</option>
+                <option>Kaliurang</option>
+                <option>Kotagede</option>
+                <option>Bantul – Sawah View</option>
+                <option>Parangtritis</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-sm font-medium text-gray-600 block mb-1">Pesan / Pertanyaan</label>
+              <textarea rows="4" placeholder="Ketik pesanmu di sini..." class="w-full border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[#D4A853] transition-colors resize-none"></textarea>
+            </div>
+            <button class="w-full bg-[#D4A853] hover:bg-[#C49640] text-white font-semibold py-3.5 rounded-xl transition-colors">
+              Kirim Pesan ✉️
+            </button>
+          </div>
+        </div>
+
+        <!-- Info -->
+        <div class="space-y-6">
+          <div>
+            <h3 class="font-bold text-xl text-[#2C1A0E] mb-4">Info Kontak</h3>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="bg-[#D4A853]/10 text-[#D4A853] w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">
+              <i class="fab fa-whatsapp text-xl"></i>
+            </div>
+            <div>
+              <p class="font-semibold text-[#2C1A0E]">WhatsApp</p>
+              <p class="text-gray-500 text-sm">+62 812 3456 7890</p>
+              <p class="text-gray-400 text-xs mt-0.5">Balas dalam 1 jam (biasanya sih) 😅</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="bg-[#D4A853]/10 text-[#D4A853] w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">
+              <i class="fab fa-instagram text-xl"></i>
+            </div>
+            <div>
+              <p class="font-semibold text-[#2C1A0E]">Instagram</p>
+              <p class="text-gray-500 text-sm">@kopijogja.id</p>
+              <p class="text-gray-400 text-xs mt-0.5">Follow yuk, banyak promo di sini!</p>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-4">
+            <div class="bg-[#D4A853]/10 text-[#D4A853] w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0">
+              <i class="fas fa-clock text-xl"></i>
+            </div>
+            <div>
+              <p class="font-semibold text-[#2C1A0E]">Jam Buka</p>
+              <p class="text-gray-500 text-sm">Senin – Minggu</p>
+              <p class="text-gray-500 text-sm">07.00 – 24.00 WIB</p>
+            </div>
+          </div>
+
+          <!-- Sosmed -->
+          <div class="pt-4 border-t border-gray-100">
+            <p class="text-sm text-gray-500 mb-3">Follow & DM kami di:</p>
+            <div class="flex gap-3">
+              <a href="#" class="bg-[#2C1A0E] hover:bg-[#D4A853] text-white w-10 h-10 rounded-xl flex items-center justify-center transition-colors">
+                <i class="fab fa-instagram text-sm"></i>
+              </a>
+              <a href="#" class="bg-[#2C1A0E] hover:bg-[#D4A853] text-white w-10 h-10 rounded-xl flex items-center justify-center transition-colors">
+                <i class="fab fa-tiktok text-sm"></i>
+              </a>
+              <a href="#" class="bg-[#2C1A0E] hover:bg-[#D4A853] text-white w-10 h-10 rounded-xl flex items-center justify-center transition-colors">
+                <i class="fab fa-twitter text-sm"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= FAQ ========= -->
+  <section class="py-16 px-6 bg-[#F0E8DD]">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-10">
+        <span class="text-[#D4A853] text-sm font-semibold tracking-widest uppercase">FAQ</span>
+        <h2 class="text-3xl font-black text-[#2C1A0E] mt-2">Yang Sering Ditanyain 🤔</h2>
+      </div>
+
+      <div class="space-y-4" id="faq">
+        <!-- FAQ Item -->
+        <div class="bg-white rounded-2xl overflow-hidden">
+          <button onclick="toggleFAQ(this)" class="w-full flex items-center justify-between px-6 py-4 text-left font-semibold text-[#2C1A0E] text-sm">
+            <span>Bisa numpang ngerjain tugas sambil ngopi?</span>
+            <i class="fas fa-chevron-down text-[#D4A853] transition-transform"></i>
+          </button>
+          <div class="faq-content hidden px-6 pb-4">
+            <p class="text-gray-500 text-sm">Bisa banget! Bahkan kami encourage itu. WiFi-nya udah kami upgrade khusus buat mahasiswa yang kerja. Colokan tersedia di meja-meja pilihan. Cuma inget, kalau lagi penuh, jangan monopoli meja buat 1 orang aja ya 🙏</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl overflow-hidden">
+          <button onclick="toggleFAQ(this)" class="w-full flex items-center justify-between px-6 py-4 text-left font-semibold text-[#2C1A0E] text-sm">
+            <span>Ada promo untuk mahasiswa?</span>
+            <i class="fas fa-chevron-down text-[#D4A853] transition-transform"></i>
+          </button>
+          <div class="faq-content hidden px-6 pb-4">
+            <p class="text-gray-500 text-sm">Ada dong! Tunjukkin KTM-mu dan dapet diskon 10% setiap hari. Hari Selasa ada Student Day dengan diskon 20% khusus mahasiswa. Lumayan kan buat ngirit uang jajan! 😄</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl overflow-hidden">
+          <button onclick="toggleFAQ(this)" class="w-full flex items-center justify-between px-6 py-4 text-left font-semibold text-[#2C1A0E] text-sm">
+            <span>Bisa bawa makanan dari luar?</span>
+            <i class="fas fa-chevron-down text-[#D4A853] transition-transform"></i>
+          </button>
+          <div class="faq-content hidden px-6 pb-4">
+            <p class="text-gray-500 text-sm">Boleh asal makanan ringan aja ya. Kita juga ada camilan sendiri yang terjangkau kok. Makanan berat dari luar mohon ditinggal dulu — kasian juga sama dapur kami hehe.</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl overflow-hidden">
+          <button onclick="toggleFAQ(this)" class="w-full flex items-center justify-between px-6 py-4 text-left font-semibold text-[#2C1A0E] text-sm">
+            <span>Ada layanan delivery?</span>
+            <i class="fas fa-chevron-down text-[#D4A853] transition-transform"></i>
+          </button>
+          <div class="faq-content hidden px-6 pb-4">
+            <p class="text-gray-500 text-sm">Ada! Bisa order lewat GoFood dan GrabFood. Tapi jujur aja, kopi paling enak diminum langsung di tempat — biar vibe-nya dapet juga 😊</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========= FOOTER ========= -->
+  <footer class="bg-[#1A0F05] text-white py-12 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-10">
+        <!-- Brand -->
+        <div>
+          <div class="flex items-center gap-2 mb-3">
+            <span class="text-2xl">☕</span>
+            <span class="font-bold text-xl" style="font-family:'Playfair Display',serif">Kopi<span class="text-[#D4A853]">Jogja</span></span>
+          </div>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            Tempat ngopi yang asik, harga mahasiswa, suasana bikin betah. Karena kopi yang baik itu bukan soal mahal atau murahnya.
+          </p>
+        </div>
+
+        <!-- Links -->
+        <div>
+          <h4 class="font-semibold mb-4 text-sm">Jelajahi</h4>
+          <ul class="space-y-2 text-gray-400 text-sm">
+            <li><a href="#tentang" class="hover:text-[#D4A853] transition-colors">Tentang Kami</a></li>
+            <li><a href="#menu" class="hover:text-[#D4A853] transition-colors">Menu</a></li>
+            <li><a href="#lokasi" class="hover:text-[#D4A853] transition-colors">Lokasi</a></li>
+            <li><a href="#testimoni" class="hover:text-[#D4A853] transition-colors">Review</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div>
+          <h4 class="font-semibold mb-4 text-sm">Kontak</h4>
+          <ul class="space-y-2 text-gray-400 text-sm">
+            <li>📱 +62 812 3456 7890</li>
+            <li>📧 halo@kopijogja.id</li>
+            <li>📍 Yogyakarta, Indonesia</li>
+            <li class="pt-1">⏰ Buka 07.00 – 24.00 WIB</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="border-t border-white/10 pt-6 flex flex-col md:flex-row items-center justify-between gap-3">
+        <p class="text-gray-500 text-xs">© 2025 Kopi Jogja. Dibuat dengan ☕ dan semangat anak Jogja.</p>
+        <p class="text-gray-600 text-xs">Tugas Kelompok • Semester 4 • Web Design</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========= JS ========= -->
+  <script>
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 80) {
+        navbar.classList.add('navbar-scroll');
+      } else {
+        navbar.classList.remove('navbar-scroll');
+      }
+    });
+
+    // Hamburger menu
+    document.getElementById('hamburger').addEventListener('click', () => {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    });
+
+    // Close mobile menu on link click
+    document.querySelectorAll('#mobile-menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        document.getElementById('mobile-menu').classList.add('hidden');
+      });
+    });
+
+    // FAQ toggle
+    function toggleFAQ(btn) {
+      const content = btn.nextElementSibling;
+      const icon = btn.querySelector('i');
+      content.classList.toggle('hidden');
+      icon.style.transform = content.classList.contains('hidden') ? '' : 'rotate(180deg)';
+    }
+  </script>
+
+</body>
+</html>
